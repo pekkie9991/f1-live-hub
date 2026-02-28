@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 Live Hub 2026 — Formula 1 Italia</title>
+<meta name="description" content="Il portale italiano sulla Formula 1 2026: calendario, piloti, classifiche aggiornate e analisi della redazione.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--r:#e8001d;--rd:#9a0012;--b:#070707;--d:#0f0f0f;--c:#141414;--c2:#1c1c1c;--br:#222;--tx:#ebebeb;--mu:#666;--ac:#f5c518}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--b);color:var(--tx);font-family:'Barlow',sans-serif;overflow-x:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--r)}
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(7,7,7,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--br);height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;gap:1rem}
+.logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:3px;color:#fff;cursor:pointer;flex-shrink:0}
+.logo span{color:var(--r)}
+.nav-links{display:flex;list-style:none}
+.nav-links a{color:var(--mu);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;padding:.4rem .85rem;transition:color .2s;cursor:pointer;display:block}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a.active{box-shadow:inset 0 -2px 0 var(--r)}
+.live-pill{background:var(--r);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:2px;padding:3px 8px;border-radius:2px;display:flex;align-items:center;gap:5px;flex-shrink:0}
+.live-pill::before{content:'';width:5px;height:5px;border-radius:50%;background:#fff;animation:blink 1s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+.page{display:none}.page.active{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.hero{margin-top:56px;background:var(--d);min-height:450px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 80% 50%,rgba(232,0,29,.12) 0%,transparent 60%)}
+.hg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:50px 50px}
+.hn{position:absolute;right:-20px;bottom:-50px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:min(32vw,380px);color:rgba(255,255,255,.018);line-height:1;pointer-events:none;user-select:none}
+.hi{position:relative;z-index:2;padding:3rem 1.5rem;max-width:1200px;margin:0 auto;width:100%}
+.hbadge{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:3px;color:var(--r);margin-bottom:.7rem;display:flex;align-items:center;gap:8px}
+.hbadge::before{content:'';width:20px;height:2px;background:var(--r)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.8rem,7vw,5.5rem);line-height:.92;text-transform:uppercase;letter-spacing:-1px;margin-bottom:1.1rem}
+.hero h1 em{color:var(--r);font-style:normal}
+.hero p{color:var(--mu);font-size:.96rem;max-width:460px;line-height:1.6;margin-bottom:1.8rem}
+.hstats{display:flex;gap:2.5rem;flex-wrap:wrap}
+.sv{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.1rem;line-height:1;color:#fff}
+.sl{font-size:.67rem;color:var(--mu);text-transform:uppercase;letter-spacing:1.5px;margin-top:2px}
+.cdbox{background:var(--c);border:1px solid var(--r);border-radius:4px;padding:.9rem 1.4rem;display:inline-flex;flex-direction:column;gap:.25rem;margin-top:1.4rem}
+.cdlbl{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.65rem;letter-spacing:2px;color:var(--r);text-transform:uppercase}
+.cdtime{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.7rem;letter-spacing:3px;color:#fff}
+.cdrace{font-size:.78rem;color:var(--mu)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+section{padding:3rem 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1.7rem;border-bottom:1px solid var(--br);padding-bottom:.75rem}
+.st{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.5rem;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.st::before{content:'';width:4px;height:20px;background:var(--r);border-radius:2px;flex-shrink:0}
+.sa{color:var(--r);text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;cursor:pointer}
+.ng{display:grid;grid-template-columns:2fr 1fr;gap:1.1rem}
+.nf{background:var(--c);border:1px solid var(--br);border-radius:4px;overflow:hidden;cursor:pointer;transition:border-color .2s;text-decoration:none;color:inherit;display:block}
+.nf:hover{border-color:var(--r)}
+.nfimg{height:250px;display:flex;align-items:center;justify-content:center;font-size:5rem;background:linear-gradient(135deg,#180808,#280f0f)}
+.nfb{padding:1.3rem}
+.ntag{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.63rem;letter-spacing:2px;text-transform:uppercase;color:var(--r);margin-bottom:.4rem}
+.nfb h2{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.45rem;line-height:1.1;margin-bottom:.55rem}
+.nfb p{color:var(--mu);font-size:.86rem;line-height:1.5}
+.nm{color:var(--mu);font-size:.72rem;margin-top:.7rem;display:flex;gap:.8rem}
+.ns{display:flex;flex-direction:column;gap:.9rem}
+.nc{background:var(--c);border:1px solid var(--br);border-radius:4px;padding:1rem;cursor:pointer;transition:border-color .2s;text-decoration:none;color:inherit;display:block}
+.nc:hover{border-color:var(--r)}
+.nc h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1rem;line-height:1.2;margin-bottom:.35rem}
+.nc p{color:var(--mu);font-size:.78rem;line-height:1.4}
+.stg{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.stb{background:var(--c);border:1px solid var(--br);border-radius:4px;overflow:hidden}
+.sth{background:var(--c2);padding:.8rem 1.3rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.8rem;letter-spacing:1px;text-transform:uppercase;color:var(--mu);border-bottom:1px solid var(--br)}
+.str{display:grid;grid-template-columns:32px 1fr auto;align-items:center;padding:.75rem 1.3rem;border-bottom:1px solid rgba(255,255,255,.04);transition:background .15s}
+.str:last-child{border-bottom:none}
+.str:hover{background:rgba(255,255,255,.03)}
+.pos{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1rem;color:var(--mu)}
+.gold{color:var(--ac)}.silver{color:#c0c0c0}.bronze{color:#cd7f32}
+.di{display:flex;flex-direction:column}
+.dn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.92rem}
+.dt{font-size:.7rem;color:var(--mu)}
+.dp{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.05rem}
+.dp small{font-size:.58rem;color:var(--mu)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:1rem}
+.rc{background:var(--c);border:1px solid var(--br);border-radius:4px;padding:1.3rem;position:relative;overflow:hidden;transition:border-color .2s,transform .2s}
+.rc:hover{border-color:var(--r);transform:translateY(-2px)}
+.rc.next{border-color:var(--r)}
+.rc.next::before{content:'PROSSIMA';position:absolute;top:0;right:0;background:var(--r);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.58rem;letter-spacing:1.5px;padding:3px 8px;color:#fff}
+.rc.done{opacity:.4}
+.rc.sprint::after{content:'SPRINT ⚡';position:absolute;bottom:1.2rem;right:1.2rem;background:var(--ac);color:var(--b);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.58rem;letter-spacing:1px;padding:2px 6px;border-radius:2px}
+.rcrnd{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.67rem;letter-spacing:2px;color:var(--mu);text-transform:uppercase;margin-bottom:.25rem}
+.rcn{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.15rem;line-height:1.1;margin-bottom:.2rem}
+.rcc{color:var(--mu);font-size:.78rem;margin-bottom:.7rem}
+.rcd{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.88rem;color:var(--ac)}
+.rcf{font-size:1.3rem;position:absolute;top:1.3rem;right:1.3rem}
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.dc{background:var(--c);border:1px solid var(--br);border-radius:4px;padding:1.3rem;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+.dc:hover{border-color:var(--r);transform:translateY(-2px)}
+.dcnum{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;line-height:1;color:rgba(255,255,255,.06);position:absolute;top:.4rem;right:.8rem}
+.dcf{font-size:1.3rem;margin-bottom:.4rem}
+.dcn{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.15rem;line-height:1;margin-bottom:.2rem}
+.dct{font-size:.75rem;color:var(--mu);margin-bottom:.7rem}
+.dcbar{height:3px;border-radius:2px;width:55%;margin-bottom:.5rem}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.9rem}
+.ac2{background:var(--c);border:1px solid var(--br);border-radius:4px;padding:1.3rem;text-align:center;transition:border-color .2s,transform .2s;text-decoration:none;color:inherit;display:block}
+.ac2:hover{border-color:var(--ac);transform:translateY(-2px)}
+.aem{font-size:2.2rem;margin-bottom:.6rem;display:block}
+.an{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:.2rem}
+.ap{color:var(--ac);font-size:.78rem;font-weight:600}
+.abtn{display:inline-block;margin-top:.65rem;background:var(--r);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:1px;padding:4px 10px;border-radius:2px;text-transform:uppercase}
+.nl{background:linear-gradient(135deg,var(--c),#180808);border:1px solid var(--rd);border-radius:4px;padding:2.3rem;text-align:center}
+.nl h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.7rem;text-transform:uppercase;margin-bottom:.4rem}
+.nl p{color:var(--mu);margin-bottom:1.1rem;font-size:.88rem}
+.nlf{display:flex;gap:.5rem;max-width:370px;margin:0 auto}
+.nlf input{flex:1;background:var(--b);border:1px solid var(--br);color:#fff;padding:.65rem .9rem;border-radius:3px;font-family:'Barlow',sans-serif;font-size:.85rem;outline:none}
+.nlf input:focus{border-color:var(--r)}
+.nlf input::placeholder{color:var(--mu)}
+.br{background:var(--r);color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1px;text-transform:uppercase;padding:.65rem 1.2rem;border-radius:3px;cursor:pointer}
+.br:hover{background:#c0001a}
+.ad{background:repeating-linear-gradient(45deg,var(--c),var(--c) 10px,var(--c2) 10px,var(--c2) 20px);border:1px dashed var(--br);border-radius:4px;padding:1.1rem;text-align:center;color:var(--mu);font-size:.72rem;letter-spacing:1px;font-family:'Barlow Condensed',sans-serif}
+.ad strong{display:block;font-size:.85rem;margin-bottom:.2rem;color:var(--tx)}
+.tabs{display:flex;border-bottom:1px solid var(--br);margin-bottom:1.7rem}
+.tab{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:1px;text-transform:uppercase;padding:.65rem 1.2rem;cursor:pointer;color:var(--mu);border-bottom:2px solid transparent;background:none;border-top:none;border-left:none;border-right:none;transition:color .2s}
+.tab.active{color:#fff;border-bottom-color:var(--r)}
+.ld{display:flex;align-items:center;justify-content:center;padding:2.2rem;color:var(--mu);font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.sp{width:17px;height:17px;border:2px solid var(--br);border-top-color:var(--r);border-radius:50%;animation:rot .7s linear infinite;margin-right:10px;flex-shrink:0}
+@keyframes rot{to{transform:rotate(360deg)}}
+.ph{margin-top:56px;background:var(--d);padding:2.2rem 0 1.8rem;border-bottom:1px solid var(--br)}
+.ph .hbadge{margin-bottom:.35rem}
+.ph h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(1.9rem,5vw,3rem);text-transform:uppercase}
+.aibtn{background:linear-gradient(135deg,var(--r),var(--rd));color:#fff;border:none;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;padding:.65rem 1.4rem;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:7px}
+.aibtn:hover{opacity:.85}.aibtn:disabled{opacity:.5;cursor:not-allowed}
+.aio{background:var(--c);border:1px solid var(--br);border-radius:4px;padding:1.7rem;margin-top:1.1rem;line-height:1.75;font-size:.93rem;display:none}
+.aio h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.55rem;margin-bottom:.9rem;color:#fff}
+.aio p{color:var(--tx);margin-bottom:.9rem}
+.aio strong{color:var(--r)}
+footer{background:var(--d);border-top:1px solid var(--br);padding:2.3rem 0 1.1rem}
+.ftg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2.5rem;margin-bottom:1.8rem}
+.ftb{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:2px}
+.ftb span{color:var(--r)}
+.ftd{color:var(--mu);font-size:.8rem;line-height:1.6;margin-top:.4rem}
+.ftt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--mu);margin-bottom:.7rem}
+.ftl{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.ftl a{color:var(--tx);text-decoration:none;font-size:.82rem;transition:color .2s;cursor:pointer}
+.ftl a:hover{color:var(--r)}
+.ftbot{border-top:1px solid var(--br);padding-top:1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.7rem}
+.ftbot p,.disc{color:var(--mu);font-size:.7rem}
+@media(max-width:768px){.ng{grid-template-columns:1fr}.stg{grid-template-columns:1fr}.ftg{grid-template-columns:1fr;gap:1.5rem}.nav-links{display:none}.hero h1{font-size:3rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="go('home')">F1<span>LIVE</span>HUB</div>
+  <ul class="nav-links">
+    <li><a id="n-home" class="active" onclick="go('home')">Home</a></li>
+    <li><a id="n-calendar" onclick="go('calendar')">Calendario</a></li>
+    <li><a id="n-standings" onclick="go('standings')">Classifiche</a></li>
+    <li><a id="n-drivers" onclick="go('drivers')">Piloti</a></li>
+    <li><a id="n-blog" onclick="go('blog')">Blog</a></li>
+  </ul>
+  <div class="live-pill">STAGIONE 2026</div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hg"></div>
+    <div class="hn">26</div>
+    <div class="hi">
+      <div class="hbadge">Formula 1 World Championship 2026 — Nuova Era</div>
+      <h1>Il tuo portale<br><em>Formula 1</em><br>in italiano</h1>
+      <p>24 gare, 11 team, 22 piloti. Nuovi motori ibridi, Cadillac debutta, Hamilton al 2° anno in Ferrari. <strong style="color:#fff">Prima gara: 6 marzo in Australia.</strong></p>
+      <div class="hstats">
+        <div><div class="sv">24</div><div class="sl">Gran Premi</div></div>
+        <div><div class="sv">22</div><div class="sl">Piloti</div></div>
+        <div><div class="sv">11</div><div class="sl">Team</div></div>
+        <div><div class="sv" style="color:var(--ac)">Norris</div><div class="sl">Campione in carica</div></div>
+      </div>
+      <div class="cdbox">
+        <div class="cdlbl">⏱ Countdown prima gara</div>
+        <div class="cdtime" id="countdown">--g --h --m</div>
+        <div class="cdrace">🇦🇺 Australian GP — Melbourne, 6–8 Marzo 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" style="padding-top:1.4rem">
+    <div class="ad"><strong>SPAZIO PUBBLICITARIO — Google AdSense</strong>728×90 — Inserisci qui il codice AdSense</div>
+  </div>
+
+  <section><div class="wrap">
+    <div class="sh"><div class="st">Ultime Notizie</div><span class="sa" onclick="go('blog')">Tutti gli articoli →</span></div>
+    <div class="ng" id="news-home"></div>
+  </div></section>
+
+  <section style="background:var(--d)"><div class="wrap">
+    <div class="sh"><div class="st">Prossime Gare</div><span class="sa" onclick="go('calendar')">Calendario completo →</span></div>
+    <div class="cg" id="next-races"></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="sh"><div class="st">Classifiche 2026</div><span class="sa" onclick="go('standings')">Classifica completa →</span></div>
+    <div class="stg">
+      <div class="stb"><div class="sth">🏆 Piloti — Top 5</div><div id="d-quick"><div class="ld"><div class="sp"></div>Caricamento...</div></div></div>
+      <div class="stb"><div class="sth">🏎️ Costruttori — Top 5</div><div id="c-quick"><div class="ld"><div class="sp"></div>Caricamento...</div></div></div>
+    </div>
+  </div></section>
+
+  <section style="background:var(--d)"><div class="wrap">
+    <div class="sh"><div class="st">Shop F1 2026</div><span style="color:var(--mu);font-size:.68rem">* link affiliati Amazon</span></div>
+    <div class="ag">
+      <a class="ac2" href="https://www.amazon.it/s?k=formula+1+merchandise+2026&tag=TUOTAG-21" target="_blank"><span class="aem">🧢</span><div class="an">Cappellini F1</div><div class="ap">da €19,99</div><div class="abtn">Amazon →</div></a>
+      <a class="ac2" href="https://www.amazon.it/s?k=modellini+formula+1+118&tag=TUOTAG-21" target="_blank"><span class="aem">🏎️</span><div class="an">Modellini 1:18</div><div class="ap">da €49,99</div><div class="abtn">Amazon →</div></a>
+      <a class="ac2" href="https://www.amazon.it/s?k=hamilton+ferrari+2026&tag=TUOTAG-21" target="_blank"><span class="aem">🔴</span><div class="an">Hamilton Ferrari</div><div class="ap">da €29,99</div><div class="abtn">Amazon →</div></a>
+      <a class="ac2" href="https://www.amazon.it/s?k=lando+norris+mclaren&tag=TUOTAG-21" target="_blank"><span class="aem">🟠</span><div class="an">Norris McLaren</div><div class="ap">da €24,99</div><div class="abtn">Amazon →</div></a>
+      <a class="ac2" href="https://www.amazon.it/s?k=f1+videogioco+2024&tag=TUOTAG-21" target="_blank"><span class="aem">🎮</span><div class="an">F1 Game PS5/Xbox</div><div class="ap">da €39,99</div><div class="abtn">Amazon →</div></a>
+      <a class="ac2" href="https://www.amazon.it/s?k=libri+formula+1&tag=TUOTAG-21" target="_blank"><span class="aem">📚</span><div class="an">Libri F1</div><div class="ap">da €14,99</div><div class="abtn">Amazon →</div></a>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <div class="nl">
+      <h3>🏁 Non perdere nessuna gara</h3>
+      <p>Aggiornamenti F1 2026 nella tua inbox — notizie, classifiche e analisi ogni settimana.</p>
+      <div class="nlf"><input type="email" placeholder="La tua email..." id="nl-email"><button class="br" onclick="subscribe()">Iscriviti</button></div>
+      <p id="nl-msg" style="margin-top:.5rem;font-size:.8rem;color:var(--ac)"></p>
+    </div>
+  </div></section>
+</div>
+
+<!-- CALENDAR -->
+<div class="page" id="page-calendar">
+  <div class="ph"><div class="wrap">
+    <div class="hbadge">Formula 1 — 2026</div>
+    <h1>📅 Calendario Stagione 2026</h1>
+    <p style="color:var(--mu);margin-top:.35rem;font-size:.88rem">24 Gran Premi · 6 Weekend Sprint ⚡ · 🆕 Nuova gara a Madrid</p>
+  </div></div>
+  <section><div class="wrap"><div class="cg" id="full-calendar"></div></div></section>
+</div>
+
+<!-- STANDINGS -->
+<div class="page" id="page-standings">
+  <div class="ph"><div class="wrap">
+    <div class="hbadge">Formula 1 — 2026</div>
+    <h1>🏆 Classifiche Mondiali 2026</h1>
+    <p style="color:var(--mu);margin-top:.35rem;font-size:.88rem">Aggiornate automaticamente dopo ogni Gran Premio via API</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="tabs">
+      <button class="tab active" onclick="sTab('drivers',this)">🏆 Piloti</button>
+      <button class="tab" onclick="sTab('constructors',this)">🏎️ Costruttori</button>
+    </div>
+    <div id="tab-d"><div class="stb"><div id="d-full"><div class="ld"><div class="sp"></div>Caricamento...</div></div></div></div>
+    <div id="tab-c" style="display:none"><div class="stb"><div id="c-full"><div class="ld"><div class="sp"></div>Caricamento...</div></div></div></div>
+  </div></section>
+</div>
+
+<!-- DRIVERS -->
+<div class="page" id="page-drivers">
+  <div class="ph"><div class="wrap">
+    <div class="hbadge">Formula 1 — 2026</div>
+    <h1>👨‍✈️ Piloti 2026</h1>
+    <p style="color:var(--mu);margin-top:.35rem;font-size:.88rem">22 piloti · 11 team · Cadillac nuovo entrante · Lindblad unico rookie</p>
+  </div></div>
+  <section><div class="wrap"><div class="dg" id="drivers-grid"></div></div></section>
+</div>
+
+<!-- BLOG AI -->
+<div class="page" id="page-blog">
+  <div class="ph"><div class="wrap">
+    <div class="hbadge">Blog F1 2026 — Redazione F1 Live Hub</div>
+    <h1>✍️ Analisi & Articoli</h1>
+    <p style="color:var(--mu);margin-top:.35rem;font-size:.88rem">Analisi, approfondimenti tecnici e notizie dalla redazione</p>
+  </div></div>
+  <section><div class="wrap">
+    <div class="ad" style="margin-bottom:1.4rem"><strong>SPAZIO PUBBLICITARIO — Google AdSense</strong>336×280 In-Article</div>
+
+    <div style="background:var(--c);border:1px solid var(--r);border-radius:4px;padding:1.7rem;margin-bottom:1.8rem">
+      <div class="ntag" style="margin-bottom:.4rem">⚡ Leggi un Approfondimento</div>
+      <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.35rem;margin-bottom:.7rem">Scegli un argomento</h3>
+      <p style="color:var(--mu);font-size:.85rem;margin-bottom:.9rem">Seleziona un tema e leggi l'analisi completa della nostra redazione.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:.9rem">
+        <select id="ai-topic" style="background:var(--b);border:1px solid var(--br);color:#fff;padding:.55rem .9rem;border-radius:3px;font-family:'Barlow',sans-serif;font-size:.82rem;outline:none;flex:1;min-width:200px">
+          <option value="hamilton">Hamilton al 2° anno alla Ferrari 2026</option>
+          <option value="regolamenti">Analisi nuovi regolamenti tecnici 2026</option>
+          <option value="cadillac">Cadillac debutta in Formula 1</option>
+          <option value="norris">Norris difende il titolo mondiale</option>
+          <option value="verstappen">Verstappen e Red Bull nel 2026</option>
+          <option value="audi">Audi esordio in Formula 1</option>
+          <option value="madrid">Anteprima GP Madrid — nuova pista</option>
+          <option value="motori">I nuovi motori ibridi 2026 spiegati</option>
+        </select>
+        <button class="aibtn" id="ai-btn" onclick="genArticle()">📖 Leggi Analisi</button>
+      </div>
+      <div id="ai-load" style="display:none" class="ld"><div class="sp"></div>Caricamento analisi...</div>
+      <div id="ai-out" class="aio"></div>
+    </div>
+
+    <div id="static-art"></div>
+  </div></section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="ftg">
+      <div>
+        <div class="ftb">F1<span>LIVE</span>HUB</div>
+        <p class="ftd">Portale italiano sulla Formula 1 2026. Classifiche in tempo reale, calendario completo e analisi della redazione.</p>
+      </div>
+      <div>
+        <div class="ftt">Sezioni</div>
+        <ul class="ftl"><li><a onclick="go('home')">Home</a></li><li><a onclick="go('calendar')">Calendario</a></li><li><a onclick="go('standings')">Classifiche</a></li><li><a onclick="go('drivers')">Piloti</a></li><li><a onclick="go('blog')">Blog</a></li></ul>
+      </div>
+      <div>
+        <div class="ftt">Info</div>
+        <ul class="ftl"><li><a href="#">Privacy Policy</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Contatti</a></li></ul>
+      </div>
+    </div>
+    <div class="ftbot">
+      <p>© 2026 F1 Live Hub — Dati: Jolpica/Ergast API</p>
+      <p class="disc">* Link Amazon sono affiliati. Come Associato Amazon guadagniamo commissioni sugli acquisti.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV
+function go(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  const n=document.getElementById('n-'+p);if(n)n.classList.add('active');
+  window.scrollTo(0,0);
+  if(p==='standings')loadFull();
+  if(p==='drivers')renderDrivers();
+  if(p==='blog')renderStatic();
+  return false;
+}
+function sTab(t,btn){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-d').style.display=t==='drivers'?'block':'none';
+  document.getElementById('tab-c').style.display=t==='constructors'?'block':'none';
+}
+
+// CACHE
+const TTL=30*60*1000;
+function cG(k){try{const i=JSON.parse(localStorage.getItem('f1_'+k));if(i&&Date.now()-i.ts<TTL)return i.d;}catch(e){}return null;}
+function cS(k,d){try{localStorage.setItem('f1_'+k,JSON.stringify({ts:Date.now(),d}));}catch(e){}}
+
+// API
+const API='https://api.jolpi.ca/ergast/f1';
+async function apiFetch(path){
+  const c=cG(path);if(c)return c;
+  try{const r=await fetch(API+path);if(!r.ok)throw new Error();const d=await r.json();cS(path,d);return d;}
+  catch(e){return null;}
+}
+
+// COLORS
+const TC={'McLaren':'#FF8000','Ferrari':'#E8002D','Red Bull':'#3671C6','Mercedes':'#27F4D2','Aston Martin':'#229971','Williams':'#64C4FF','Alpine':'#FF87BC','Racing Bulls':'#6692FF','Audi':'#e10600','Haas':'#B6BABD','Cadillac':'#1f4ea1'};
+function tc(n){for(const[k,v]of Object.entries(TC)){if(n&&n.includes(k))return v;}return '#555';}
+
+// FLAGS
+const FL={'Netherlands':'🇳🇱','British':'🇬🇧','Spanish':'🇪🇸','Monegasque':'🇲🇨','Mexican':'🇲🇽','Finnish':'🇫🇮','Australian':'🇦🇺','French':'🇫🇷','German':'🇩🇪','Canadian':'🇨🇦','Japanese':'🇯🇵','Thai':'🇹🇭','Danish':'🇩🇰','Italian':'🇮🇹','American':'🇺🇸','Brazilian':'🇧🇷','New Zealander':'🇳🇿','Swedish':'🇸🇪','Argentine':'🇦🇷','Australia':'🇦🇺','China':'🇨🇳','Japan':'🇯🇵','Bahrain':'🇧🇭','Saudi Arabia':'🇸🇦','USA':'🇺🇸','Monaco':'🇲🇨','Spain':'🇪🇸','Austria':'🇦🇹','UK':'🇬🇧','Belgium':'🇧🇪','Hungary':'🇭🇺','Netherlands':'🇳🇱','Italy':'🇮🇹','Azerbaijan':'🇦🇿','Singapore':'🇸🇬','Mexico':'🇲🇽','Brazil':'🇧🇷','Las Vegas':'🇺🇸','Qatar':'🇶🇦','Abu Dhabi':'🇦🇪','Canada':'🇨🇦','Miami':'🇺🇸'};
+function fl(n){return FL[n]||'🏁';}
+function pc(p){return p==1?'gold':p==2?'silver':p==3?'bronze':'';}
+
+// STANDINGS
+function renderSt(id,list,type){
+  const el=document.getElementById(id);
+  if(!list||!list.length){el.innerHTML='<p style="padding:1.2rem 1.4rem;color:var(--mu);font-style:italic;font-size:.85rem">⏳ Stagione non ancora iniziata — classifiche disponibili dopo il GP Australia (8 marzo 2026)</p>';return;}
+  el.innerHTML=list.map((s,i)=>{
+    const name=type==='driver'?`${s.Driver.givenName} ${s.Driver.familyName}`:s.Constructor.name;
+    const team=type==='driver'?s.Constructors?.[0]?.name:s.Constructor.name;
+    const nat=type==='driver'?s.Driver.nationality:s.Constructor.nationality;
+    const color=tc(team);const pos=parseInt(s.position);
+    return`<div class="str"><div class="pos ${pc(pos)}">${pos}</div><div style="display:flex;align-items:center;gap:7px"><div style="width:3px;height:32px;background:${color};border-radius:2px;flex-shrink:0"></div><div class="di"><div class="dn">${fl(nat)} ${name}</div><div class="dt">${team||''}</div></div></div><div class="dp">${s.points}<small> pts</small></div></div>`;
+  }).join('');
+}
+
+async function loadHomeStandings(){
+  const ds=await apiFetch('/2026/driverStandings.json?limit=5');
+  const cs=await apiFetch('/2026/constructorStandings.json?limit=5');
+  renderSt('d-quick',ds?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings||[],'driver');
+  renderSt('c-quick',cs?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings||[],'constructor');
+}
+
+async function loadFull(){
+  const ds=await apiFetch('/2026/driverStandings.json');
+  const cs=await apiFetch('/2026/constructorStandings.json');
+  renderSt('d-full',ds?.MRData?.StandingsTable?.StandingsLists?.[0]?.DriverStandings||[],'driver');
+  renderSt('c-full',cs?.MRData?.StandingsTable?.StandingsLists?.[0]?.ConstructorStandings||[],'constructor');
+}
+
+// CALENDAR 2026
+const R26=[
+  {r:1,n:"Australian Grand Prix",loc:"Melbourne",country:"Australia",date:"2026-03-08",sprint:false},
+  {r:2,n:"Chinese Grand Prix",loc:"Shanghai",country:"China",date:"2026-03-15",sprint:true},
+  {r:3,n:"Japanese Grand Prix",loc:"Suzuka",country:"Japan",date:"2026-03-29",sprint:false},
+  {r:4,n:"Bahrain Grand Prix",loc:"Sakhir",country:"Bahrain",date:"2026-04-12",sprint:false},
+  {r:5,n:"Saudi Arabian Grand Prix",loc:"Jeddah",country:"Saudi Arabia",date:"2026-04-19",sprint:false},
+  {r:6,n:"Miami Grand Prix",loc:"Miami",country:"Miami",date:"2026-05-03",sprint:true},
+  {r:7,n:"Canadian Grand Prix",loc:"Montréal",country:"Canada",date:"2026-05-24",sprint:true},
+  {r:8,n:"Monaco Grand Prix",loc:"Monte Carlo",country:"Monaco",date:"2026-06-07",sprint:false},
+  {r:9,n:"Barcelona-Catalunya GP",loc:"Barcelona",country:"Spain",date:"2026-06-14",sprint:false},
+  {r:10,n:"Austrian Grand Prix",loc:"Spielberg",country:"Austria",date:"2026-06-28",sprint:false},
+  {r:11,n:"British Grand Prix",loc:"Silverstone",country:"UK",date:"2026-07-05",sprint:true},
+  {r:12,n:"Belgian Grand Prix",loc:"Spa-Francorchamps",country:"Belgium",date:"2026-07-19",sprint:false},
+  {r:13,n:"Hungarian Grand Prix",loc:"Budapest",country:"Hungary",date:"2026-07-26",sprint:false},
+  {r:14,n:"Dutch Grand Prix",loc:"Zandvoort",country:"Netherlands",date:"2026-08-23",sprint:true},
+  {r:15,n:"Italian Grand Prix",loc:"Monza",country:"Italy",date:"2026-09-06",sprint:false},
+  {r:16,n:"🆕 Madrid Grand Prix",loc:"Madrid",country:"Spain",date:"2026-09-13",sprint:false},
+  {r:17,n:"Azerbaijan Grand Prix",loc:"Baku",country:"Azerbaijan",date:"2026-09-26",sprint:false},
+  {r:18,n:"Singapore Grand Prix",loc:"Singapore",country:"Singapore",date:"2026-10-11",sprint:true},
+  {r:19,n:"United States Grand Prix",loc:"Austin",country:"USA",date:"2026-10-25",sprint:false},
+  {r:20,n:"Mexico City Grand Prix",loc:"Mexico City",country:"Mexico",date:"2026-11-01",sprint:false},
+  {r:21,n:"São Paulo Grand Prix",loc:"São Paulo",country:"Brazil",date:"2026-11-08",sprint:false},
+  {r:22,n:"Las Vegas Grand Prix",loc:"Las Vegas",country:"Las Vegas",date:"2026-11-21",sprint:false},
+  {r:23,n:"Qatar Grand Prix",loc:"Lusail",country:"Qatar",date:"2026-11-29",sprint:false},
+  {r:24,n:"Abu Dhabi Grand Prix",loc:"Yas Marina",country:"Abu Dhabi",date:"2026-12-06",sprint:false},
+];
+
+function renderCal(id,limit){
+  const today=new Date();
+  const races=limit?R26.slice(0,limit):R26;
+  const nextIdx=R26.findIndex(r=>new Date(r.date)>=today);
+  document.getElementById(id).innerHTML=races.map((r,i)=>{
+    const d=new Date(r.date);
+    const ds=d.toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'});
+    const isPast=d<today;
+    const realIdx=R26.indexOf(r);
+    const isNext=realIdx===nextIdx;
+    return`<div class="rc ${isNext?'next':''} ${isPast?'done':''} ${r.sprint?'sprint':''}">
+      <div class="rcf">${fl(r.country)}</div>
+      <div class="rcrnd">Round ${r.r} ${isPast?'✓':''}</div>
+      <div class="rcn">${r.n}</div>
+      <div class="rcc">${r.loc}, ${r.country}</div>
+      <div class="rcd">📅 ${ds}</div>
+    </div>`;
+  }).join('');
+}
+
+// DRIVERS 2026
+const D26=[
+  {name:"Lando Norris",team:"McLaren",nat:"British",num:4,color:"#FF8000"},
+  {name:"Oscar Piastri",team:"McLaren",nat:"Australian",num:81,color:"#FF8000"},
+  {name:"George Russell",team:"Mercedes",nat:"British",num:63,color:"#27F4D2"},
+  {name:"Kimi Antonelli",team:"Mercedes",nat:"Italian",num:12,color:"#27F4D2"},
+  {name:"Charles Leclerc",team:"Ferrari",nat:"Monegasque",num:16,color:"#E8002D"},
+  {name:"Lewis Hamilton",team:"Ferrari",nat:"British",num:44,color:"#E8002D"},
+  {name:"Max Verstappen",team:"Red Bull",nat:"Dutch",num:1,color:"#3671C6"},
+  {name:"Isack Hadjar",team:"Red Bull",nat:"French",num:6,color:"#3671C6"},
+  {name:"Fernando Alonso",team:"Aston Martin",nat:"Spanish",num:14,color:"#229971"},
+  {name:"Lance Stroll",team:"Aston Martin",nat:"Canadian",num:18,color:"#229971"},
+  {name:"Carlos Sainz",team:"Williams",nat:"Spanish",num:55,color:"#64C4FF"},
+  {name:"Alex Albon",team:"Williams",nat:"Thai",num:23,color:"#64C4FF"},
+  {name:"Pierre Gasly",team:"Alpine",nat:"French",num:10,color:"#FF87BC"},
+  {name:"Franco Colapinto",team:"Alpine",nat:"Argentine",num:43,color:"#FF87BC"},
+  {name:"Nico Hülkenberg",team:"Audi",nat:"German",num:27,color:"#e10600"},
+  {name:"Gabriel Bortoleto",team:"Audi",nat:"Brazilian",num:5,color:"#e10600"},
+  {name:"Oliver Bearman",team:"Haas",nat:"British",num:87,color:"#B6BABD"},
+  {name:"Esteban Ocon",team:"Haas",nat:"French",num:31,color:"#B6BABD"},
+  {name:"Liam Lawson",team:"Racing Bulls",nat:"New Zealander",num:30,color:"#6692FF"},
+  {name:"Arvid Lindblad",team:"Racing Bulls",nat:"British",num:7,color:"#6692FF"},
+  {name:"Sergio Pérez",team:"Cadillac",nat:"Mexican",num:11,color:"#1f4ea1"},
+  {name:"Valtteri Bottas",team:"Cadillac",nat:"Finnish",num:77,color:"#1f4ea1"},
+];
+
+function renderDrivers(){
+  document.getElementById('drivers-grid').innerHTML=D26.map(d=>`
+    <div class="dc">
+      <div class="dcnum">${d.num}</div>
+      <div class="dcf">${fl(d.nat)}</div>
+      <div class="dcn">${d.name}</div>
+      <div class="dct">${d.team}</div>
+      <div class="dcbar" style="background:${d.color}"></div>
+      <div style="font-size:.68rem;color:var(--mu)">#${d.num} · ${d.nat}</div>
+    </div>`).join('');
+}
+
+// NEWS HOME
+function renderHomeNews(){
+  const news=[
+    {title:"Hamilton al 2° anno in Ferrari: la grande occasione",excerpt:"Il sette volte campione del mondo punta al titolo con la Rossa. Nuovi regolamenti, coppia con Leclerc: tutto è possibile.",tag:"ANALISI",emoji:"🔴",date:"Feb 2026",featured:true},
+    {title:"Cadillac debutta: Pérez e Bottas pronti al riscatto",excerpt:"Il sogno americano della F1 prende forma. L'undicesimo team porta due veterani con voglia di rivincita.",tag:"TEAM",emoji:"🇺🇸",date:"Feb 2026"},
+    {title:"Nuovi regolamenti 2026: la rivoluzione è qui",excerpt:"Motori ibridi rivoluzionari, aerodinamica attiva senza DRS, vetture più leggere. Tutto cambia, chi ne approfitterà?",tag:"TECNICA",emoji:"⚙️",date:"Gen 2026"},
+  ];
+  const[f,...o]=news;
+  document.getElementById('news-home').innerHTML=`
+    <a class="nf" onclick="go('blog')">
+      <div class="nfimg">${f.emoji}</div>
+      <div class="nfb"><div class="ntag">${f.tag}</div><h2>${f.title}</h2><p>${f.excerpt}</p><div class="nm"><span>${f.date}</span><span>F1 Live Hub</span></div></div>
+    </a>
+    <div class="ns">${o.map(a=>`<a class="nc" onclick="go('blog')"><div class="ntag">${a.tag}</div><h3>${a.emoji} ${a.title}</h3><p>${a.excerpt}</p></a>`).join('')}</div>`;
+}
+
+// STATIC ARTICLES
+function renderStatic(){
+  const arts=[
+    {t:"Guida completa alla F1 2026: tutto quello che devi sapere",e:"24 GP, 11 team, nuovi motori, Cadillac e Madrid. La guida definitiva alla nuova era della Formula 1.",tag:"GUIDA",em:"📖",date:"27 Feb 2026",read:"12 min"},
+    {t:"Audi F1: la rinascita di Sauber come team tedesco",e:"I quattro anelli debuttano in Formula 1. Con Hülkenberg e Bortoleto il progetto a lungo termine prende forma.",tag:"TEAM",em:"⚫",date:"20 Feb 2026",read:"7 min"},
+    {t:"GP Madrid 2026: il nuovo circuito cittadino spiegato",e:"Madrid sostituisce Imola. Pista attorno all'IFEMA, layout tecnico, aspettative: tutto sulla nuova gara spagnola.",tag:"CIRCUITI",em:"🇪🇸",date:"15 Feb 2026",read:"6 min"},
+    {t:"I nuovi motori 2026: Ford, Honda, Audi e la rivoluzione ibrida",e:"50% combustione + 50% elettrico. Il ritorno di Honda, Ford con Red Bull, Audi indipendente. Chi avrà il motore migliore?",tag:"TECNICA",em:"🔧",date:"10 Feb 2026",read:"9 min"},
+  ];
+  document.getElementById('static-art').innerHTML=arts.map(a=>`
+    <div style="background:var(--c);border:1px solid var(--br);border-radius:4px;padding:1.5rem;margin-bottom:.9rem;display:flex;gap:1.3rem;align-items:flex-start">
+      <div style="font-size:2.6rem;flex-shrink:0">${a.em}</div>
+      <div style="flex:1">
+        <div style="display:flex;gap:.8rem;align-items:center;margin-bottom:.35rem"><div class="ntag">${a.tag}</div><span style="color:var(--mu);font-size:.7rem">${a.date} · ${a.read} di lettura</span></div>
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;margin-bottom:.35rem;line-height:1.2">${a.t}</h3>
+        <p style="color:var(--mu);font-size:.83rem;line-height:1.5">${a.e}</p>
+        <div style="margin-top:.7rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:1px;color:var(--r);text-transform:uppercase">Leggi tutto →</div>
+      </div>
+    </div>`).join('');
+}
+
+// AI GENERATOR
+const PROMPTS={
+  'hamilton':'Scrivi un articolo giornalistico in italiano su Lewis Hamilton al suo secondo anno alla Ferrari nella stagione 2026. Parla delle aspettative, del rapporto con Leclerc, delle possibilità di lottare per il titolo con i nuovi regolamenti. Includi titolo H3, 3-4 paragrafi, usa **grassetto** per termini importanti. ~400 parole.',
+  'regolamenti':'Scrivi un articolo tecnico in italiano sui nuovi regolamenti Formula 1 2026. Parla di: aerodinamica attiva (senza DRS), nuove power unit ibride 50/50, vetture più corte e leggere, impatto sulla competitività. Includi titolo H3, 3-4 paragrafi, **grassetto** per termini tecnici. ~400 parole.',
+  'cadillac':'Scrivi un articolo in italiano sul debutto di Cadillac come 11° team in Formula 1 nel 2026 con Pérez e Bottas. Parla delle sfide per un team nuovo, delle aspettative realistiche e del significato del brand americano in F1. Titolo H3, 3-4 paragrafi, **grassetto**. ~400 parole.',
+  'norris':'Scrivi un articolo in italiano su Lando Norris campione del mondo che difende il titolo nel 2026. Analizza punti di forza, concorrenza di Piastri, minacce di Verstappen e Hamilton, e come i nuovi regolamenti cambieranno le gerarchie. Titolo H3, 3-4 paragrafi, **grassetto**. ~400 parole.',
+  'verstappen':'Scrivi un articolo in italiano su Max Verstappen e Red Bull nel 2026 con il nuovo motore Ford-RBPT e Isack Hadjar come compagno. Analizza le possibilità di tornare campione dopo due anni dominati da McLaren. Titolo H3, 3-4 paragrafi, **grassetto**. ~400 parole.',
+  'audi':'Scrivi un articolo in italiano sull\'esordio di Audi in Formula 1 nel 2026 con Hülkenberg e Bortoleto. Parla del progetto a lungo termine, del motore sviluppato internamente e delle aspettative per la prima stagione. Titolo H3, 3-4 paragrafi, **grassetto**. ~400 parole.',
+  'madrid':'Scrivi un articolo in italiano sul Gran Premio di Madrid 2026, nuova gara nel calendario F1 intorno all\'IFEMA. Parla del layout del circuito, delle caratteristiche tecniche e dell\'entusiasmo per questa novità. Titolo H3, 3-4 paragrafi, **grassetto**. ~400 parole.',
+  'motori':'Scrivi un articolo tecnico in italiano sui nuovi motori Formula 1 2026: 50% ICE + 50% elettrico, Ford con Red Bull, Honda indipendente per Aston Martin, Audi factory. Spiega l\'impatto sulla competitività. Titolo H3, 3-4 paragrafi, **grassetto**. ~400 parole.',
+};
+
+async function genArticle(){
+  const topic=document.getElementById('ai-topic').value;
+  const btn=document.getElementById('ai-btn');
+  const load=document.getElementById('ai-load');
+  const out=document.getElementById('ai-out');
+  btn.disabled=true;load.style.display='flex';out.style.display='none';
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,messages:[{role:'user',content:PROMPTS[topic]}]})
+    });
+    const data=await res.json();
+    const text=data.content?.[0]?.text||'Errore nella generazione.';
+    let html=text
+      .replace(/^### (.+)$/gm,'<h3>$1</h3>')
+      .replace(/^## (.+)$/gm,'<h3>$1</h3>')
+      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .split('\n\n').map(p=>p.startsWith('<h3')?p:`<p>${p}</p>`).join('');
+    out.innerHTML=html;out.style.display='block';
+  }catch(e){
+    out.innerHTML='<p style="color:var(--mu)">Errore nel caricamento. Verifica la connessione internet.</p>';
+    out.style.display='block';
+  }
+  load.style.display='none';btn.disabled=false;
+}
+
+// COUNTDOWN
+function updateCD(){
+  const target=new Date('2026-03-06T05:00:00Z');
+  const now=new Date();const diff=target-now;
+  if(diff<=0){document.getElementById('countdown').textContent='🏁 STAGIONE IN CORSO!';return;}
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  document.getElementById('countdown').textContent=`${d}g ${h}h ${m}m`;
+}
+
+// NEWSLETTER
+function subscribe(){
+  const e=document.getElementById('nl-email');const m=document.getElementById('nl-msg');
+  if(!e.value||!e.value.includes('@')){m.style.color='var(--r)';m.textContent='Inserisci un\'email valida.';return;}
+  m.style.color='var(--ac)';m.textContent='✓ Iscritto! Benvenuto nel paddock 2026.';e.value='';
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded',()=>{
+  loadHomeStandings();
+  renderCal('next-races',3);
+  renderCal('full-calendar');
+  renderHomeNews();
+  updateCD();
+  setInterval(updateCD,60000);
+});
+</script>
+</body>
+</html>
